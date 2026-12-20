@@ -1,5 +1,7 @@
 # FOV-constrained enclosing of a moving target with a predictive CBF filter
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25445785.svg)](https://doi.org/10.5281/zenodo.25445785)
+
 Code and data for the study *"Keeping a maneuvering target in view: a predictive
 control-barrier-function filter for enclosing formations of fixed-camera
 unicycle robots"* (manuscript under review).
@@ -67,6 +69,10 @@ powershell -ExecutionPolicy Bypass -File run_experiments.ps1 -Pattern "exp_delay
 Or open any world in `worlds/` in Webots and press play; logs go to `logs/`.
 
 Some comments and file names are in Spanish.
+
+## Citation
+
+Please cite the archived release: doi:[10.5281/zenodo.25445785](https://doi.org/10.5281/zenodo.25445785) (see `CITATION.cff`).
 
 ## License
 
