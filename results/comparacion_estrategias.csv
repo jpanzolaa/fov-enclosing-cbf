@@ -1,0 +1,7 @@
+estrategia,conocimiento_previo,max_abs_beta_deg,d_min,d_max,max_desv_theta_deg,max_abs_w_robot_deg_s,max_v_robot,dist_min_robots,max_beta_retardo_1s,max_beta_retardo_2s
+A,κt máx.,29.81,3.21,3.21,0.0,4.6,0.85,3.78,26.8,29.3
+B,trayectoria completa,29.95,3.23,11.04,0.0,5.3,1.05,3.79,33.3,38.6
+C,κt máx.,30.0,5.0,5.0,20.7,6.2,0.88,3.9,34.4,38.8
+D,trayectoria completa,29.98,5.0,5.0,21.1,7.6,0.88,3.87,34.4,38.8
+E1,nada (en línea),28.96,3.44,5.0,10.5,17.2,0.88,4.25,32.8,37.3
+E,nada (en línea),26.98,3.09,5.52,12.0,6.3,0.88,4.0,31.3,35.9

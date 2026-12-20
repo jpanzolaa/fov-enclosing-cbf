@@ -1,0 +1,209 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+
+WorldInfo {
+  info [ "Replica de Lopez-Nicolas, Aranda, Mezouar, IEEE T-RO 2020"
+         "Estrategia: B, experimento delay_B_tau2" ]
+  title "Formacion adaptativa - estrategia B"
+  basicTimeStep 16
+}
+Viewpoint {
+  orientation -0.3722 0.3722 0.8502 1.7324
+  position 0 -48 52
+}
+TexturedBackground { }
+TexturedBackgroundLight { }
+RectangleArena {
+  floorSize 80 60
+  floorTileSize 2 2
+  floorAppearance PBRAppearance {
+    baseColor 0.82 0.85 0.88
+    roughness 1
+    metalness 0
+  }
+  wallHeight 0.3
+}
+Robot {
+  name "logger"
+  controller "logger_supervisor"
+  controllerArgs [ "strategy=B" "tag=delay_B_tau2" "skip=7.0" ]
+  supervisor TRUE
+}
+DEF TARGET Pioneer3dx {
+  translation 25.5000 0.0000 0.0975
+  rotation 0 0 1 1.570796
+  name "target"
+  controller "target_controller"
+  controllerArgs [ "strategy=B" ]
+  extensionSlot [
+      GPS { name "gps" translation 0 0 0.3 }
+      InertialUnit { name "imu" translation 0 0 0.3 }
+      Emitter { name "emitter" channel 1 range -1 }
+      Pose {
+        translation 0 0 0.95
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.9 0.1 0.1 roughness 1 metalness 0 }
+          geometry Cylinder { height 1.6 radius 0.25 }
+        } ]
+      }
+  ]
+}
+DEF F1 Pioneer3dx {
+  translation 28.5677 -0.9968 0.0975
+  rotation 0 0 1 1.465985
+  name "robot1"
+  controller "follower_controller"
+  controllerArgs [ "strategy=B" "index=0" "delay=2.0" "pred=0" ]
+  extensionSlot [
+      GPS { name "gps" translation 0 0 0.3 }
+      InertialUnit { name "imu" translation 0 0 0.3 }
+      Receiver { name "receiver" channel 1 }
+      Camera {
+        name "camera"
+        translation 0 0 0.35
+        rotation 0 0 1 1.256637
+        fieldOfView 1.047198
+        width 320
+        height 240
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.12 0.47 0.71 roughness 1 metalness 0 }
+          geometry Box { size 0.12 0.08 0.08 }
+        } ]
+      }
+      Pose {
+        translation 0 0 0.5
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.12 0.47 0.71 roughness 1 metalness 0 }
+          geometry Cylinder { height 0.2 radius 0.12 }
+        } ]
+      }
+  ]
+}
+DEF F2 Pioneer3dx {
+  translation 27.3959 2.6095 0.0975
+  rotation 0 0 1 1.874516
+  name "robot2"
+  controller "follower_controller"
+  controllerArgs [ "strategy=B" "index=1" "delay=2.0" "pred=0" ]
+  extensionSlot [
+      GPS { name "gps" translation 0 0 0.3 }
+      InertialUnit { name "imu" translation 0 0 0.3 }
+      Receiver { name "receiver" channel 1 }
+      Camera {
+        name "camera"
+        translation 0 0 0.35
+        rotation 0 0 1 2.513274
+        fieldOfView 1.047198
+        width 320
+        height 240
+        children [ Shape {
+          appearance PBRAppearance { baseColor 1 0.5 0.05 roughness 1 metalness 0 }
+          geometry Box { size 0.12 0.08 0.08 }
+        } ]
+      }
+      Pose {
+        translation 0 0 0.5
+        children [ Shape {
+          appearance PBRAppearance { baseColor 1 0.5 0.05 roughness 1 metalness 0 }
+          geometry Cylinder { height 0.2 radius 0.12 }
+        } ]
+      }
+  ]
+}
+DEF F3 Pioneer3dx {
+  translation 23.6041 2.6095 0.0975
+  rotation 0 0 1 2.093543
+  name "robot3"
+  controller "follower_controller"
+  controllerArgs [ "strategy=B" "index=2" "delay=2.0" "pred=0" ]
+  extensionSlot [
+      GPS { name "gps" translation 0 0 0.3 }
+      InertialUnit { name "imu" translation 0 0 0.3 }
+      Receiver { name "receiver" channel 1 }
+      Camera {
+        name "camera"
+        translation 0 0 0.35
+        rotation 0 0 1 -2.513274
+        fieldOfView 1.047198
+        width 320
+        height 240
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.17 0.63 0.17 roughness 1 metalness 0 }
+          geometry Box { size 0.12 0.08 0.08 }
+        } ]
+      }
+      Pose {
+        translation 0 0 0.5
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.17 0.63 0.17 roughness 1 metalness 0 }
+          geometry Cylinder { height 0.2 radius 0.12 }
+        } ]
+      }
+  ]
+}
+DEF F4 Pioneer3dx {
+  translation 22.4323 -0.9968 0.0975
+  rotation 0 0 1 1.282646
+  name "robot4"
+  controller "follower_controller"
+  controllerArgs [ "strategy=B" "index=3" "delay=2.0" "pred=0" ]
+  extensionSlot [
+      GPS { name "gps" translation 0 0 0.3 }
+      InertialUnit { name "imu" translation 0 0 0.3 }
+      Receiver { name "receiver" channel 1 }
+      Camera {
+        name "camera"
+        translation 0 0 0.35
+        rotation 0 0 1 -1.256637
+        fieldOfView 1.047198
+        width 320
+        height 240
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.84 0.15 0.16 roughness 1 metalness 0 }
+          geometry Box { size 0.12 0.08 0.08 }
+        } ]
+      }
+      Pose {
+        translation 0 0 0.5
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.84 0.15 0.16 roughness 1 metalness 0 }
+          geometry Cylinder { height 0.2 radius 0.12 }
+        } ]
+      }
+  ]
+}
+DEF F5 Pioneer3dx {
+  translation 25.5000 -3.2256 0.0975
+  rotation 0 0 1 1.105411
+  name "robot5"
+  controller "follower_controller"
+  controllerArgs [ "strategy=B" "index=4" "delay=2.0" "pred=0" ]
+  extensionSlot [
+      GPS { name "gps" translation 0 0 0.3 }
+      InertialUnit { name "imu" translation 0 0 0.3 }
+      Receiver { name "receiver" channel 1 }
+      Camera {
+        name "camera"
+        translation 0 0 0.35
+        rotation 0 0 1 0.000000
+        fieldOfView 1.047198
+        width 320
+        height 240
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.58 0.4 0.74 roughness 1 metalness 0 }
+          geometry Box { size 0.12 0.08 0.08 }
+        } ]
+      }
+      Pose {
+        translation 0 0 0.5
+        children [ Shape {
+          appearance PBRAppearance { baseColor 0.58 0.4 0.74 roughness 1 metalness 0 }
+          geometry Cylinder { height 0.2 radius 0.12 }
+        } ]
+      }
+  ]
+}

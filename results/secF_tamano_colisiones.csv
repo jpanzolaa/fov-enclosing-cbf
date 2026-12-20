@@ -1,0 +1,6 @@
+plan,d_min,d_max,max_abs_beta_deg,beta_eff_min_deg,pct_objetivo_completo_en_FOV,dist_min_robot_objetivo,dist_min_entre_robots,sin_colision
+A_R,2.086,2.086,17.986,18.944,100.0,2.086,2.452,sí
+B_R,2.239,9.16,23.496,19.708,100.0,2.239,2.632,sí
+C_R,5.0,5.0,25.411,25.411,100.0,5.0,3.468,sí
+D_R,5.0,5.0,25.411,25.411,100.0,5.0,3.409,sí
+E_R,2.792,5.48,22.608,21.764,100.0,2.792,3.626,sí

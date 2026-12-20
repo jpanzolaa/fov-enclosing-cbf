@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+logs/
+results/mc_cache/
+results/feasibility_shifted.csv
+results/webots_resumen.csv
+paper/
+.venv/
