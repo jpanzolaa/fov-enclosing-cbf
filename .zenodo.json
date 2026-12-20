@@ -1,0 +1,13 @@
+{
+  "title": "fov-enclosing-cbf: predictive CBF filter for field-of-view-constrained multirobot enclosing of a moving target",
+  "description": "Code and data for the study 'Keeping a maneuvering target in view: a predictive control-barrier-function filter for enclosing formations of fixed-camera unicycle robots'. Includes the proposed online CBF filter, baseline strategies, a closed-loop Monte Carlo study and Webots worlds and controllers.",
+  "upload_type": "software",
+  "license": "MIT",
+  "keywords": [
+    "multirobot systems",
+    "target enclosing",
+    "field-of-view constraints",
+    "control barrier functions",
+    "Webots"
+  ]
+}
