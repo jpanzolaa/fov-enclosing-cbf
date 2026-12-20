@@ -9,5 +9,11 @@
     "field-of-view constraints",
     "control barrier functions",
     "Webots"
+  ],
+  "creators": [
+    {
+      "name": "Anzola Anzola, John Petearson",
+      "orcid": "0000-0001-8503-5410"
+    }
   ]
 }
