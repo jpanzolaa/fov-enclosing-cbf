@@ -23,7 +23,9 @@ The repository contains:
 * a closed-loop kinematic simulator and the Monte Carlo study (studies S1–S5);
 * Webots worlds and controllers (Pioneer 3-DX) for physics-based runs,
   including a delay predictor for latency compensation;
-* result tables (`results/*.csv`).
+* result tables (`results/*.csv`);
+* the supplementary video (`media/supplementary_video.mp4`) and the scripts
+  that produce it.
 
 ## Layout
 
@@ -69,6 +71,19 @@ powershell -ExecutionPolicy Bypass -File run_experiments.ps1 -Pattern "exp_delay
 Or open any world in `worlds/` in Webots and press play; logs go to `logs/`.
 
 Some comments and file names are in Spanish.
+
+## Supplementary video
+
+[`media/supplementary_video.mp4`](media/supplementary_video.mp4) (3 min 38 s,
+1080p) shows Webots runs of the rigid encirclement, offline planner A, the
+proposed filter E, and E with a 5 s delay in the target estimate: the 3-D view,
+the five on-board camera images, a top view with the camera FOVs, the bearings
+and distances of all robots, and running visibility metrics.
+
+To rebuild it: `record_video.ps1` (Windows, Webots) saves the 3-D view and the
+camera images every 0.2 s (environment variable `FORMATION_VIDEO`);
+`planner/make_video.py` and `planner/make_cards.py` (Python, matplotlib,
+ffmpeg) compose the clips.
 
 ## Citation
 

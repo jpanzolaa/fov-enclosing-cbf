@@ -44,6 +44,11 @@ gps = robot.getDevice("gps"); gps.enable(ts)
 imu = robot.getDevice("imu"); imu.enable(ts)
 rx = robot.getDevice("receiver"); rx.enable(ts)
 cam = robot.getDevice("camera"); cam.enable(4 * ts)   # solo para visualizar
+VIDEO = os.environ.get("FORMATION_VIDEO")   # carpeta: guarda la imagen de la cámara cada 0.2 s
+if VIDEO:
+    cam.enable(ts)
+    os.makedirs(VIDEO, exist_ok=True)
+vid_k = 0
 lm = robot.getDevice("left wheel"); rm = robot.getDevice("right wheel")
 for m in (lm, rm):
     m.setPosition(float("inf")); m.setVelocity(0.0)
@@ -65,6 +70,9 @@ CTL_DT = 0.1
 
 buf = []          # mensajes del objetivo; se usa el de hace `delay` s
 while robot.step(ts) != -1:
+    if VIDEO and robot.getTime() + 1e-9 >= 0.2 * vid_k:
+        cam.saveImage(os.path.join(VIDEO, f"cam{i + 1}_{vid_k:05d}.jpg"), 85)
+        vid_k += 1
     while rx.getQueueLength() > 0:
         buf.append(json.loads(rx.getString() if hasattr(rx, "getString")
                               else rx.getData().decode()))

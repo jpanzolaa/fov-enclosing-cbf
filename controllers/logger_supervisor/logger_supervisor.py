@@ -41,6 +41,20 @@ def pose(node):
     R = node.getOrientation()
     return p[0], p[1], math.atan2(R[3], R[0])
 
+VIDEO = os.environ.get("FORMATION_VIDEO")   # carpeta: vista 3D que sigue al objetivo cada 0.2 s
+vid_k = 0
+if VIDEO:
+    os.makedirs(VIDEO, exist_ok=True)
+    vp = None
+    ch = sup.getRoot().getField("children")
+    for k in range(ch.getCount()):
+        if ch.getMFNode(k).getTypeName() == "Viewpoint":
+            vp = ch.getMFNode(k)
+    vp_pos = vp.getField("position")
+    vp.getField("follow").setSFString("") if vp.getField("follow") else None
+    # misma orientación del mundo (mira hacia +y, 47 grados hacia abajo), más cerca
+    OFF = (0.0, -23.0, 24.9)   # alejada para que quepan los 5 robots (±5 m) en la vista 3D
+
 betas = [[] for _ in range(N)]
 full = [[] for _ in range(N)]   # objetivo completo (radio R) dentro del FOV
 dmin_t = float("inf")
@@ -49,6 +63,12 @@ next_log = 0.0
 done = False
 while sup.step(ts) != -1:
     t = sup.getTime()
+    if VIDEO and not done:
+        xt_, yt_, _ = pose(tgt)
+        vp_pos.setSFVec3f([xt_ + OFF[0], yt_ + OFF[1], OFF[2]])
+        if t + 1e-9 >= 0.2 * vid_k:
+            sup.exportImage(os.path.join(VIDEO, f"view_{vid_k:05d}.jpg"), 85)
+            vid_k += 1
     if done or t + 1e-9 < next_log:
         continue
     next_log += 0.1
